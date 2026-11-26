@@ -19,6 +19,23 @@
 
 El efecto relativo del incendio baja a medida que la tormenta es más extrema: +49 % de caudal para T = 10 años, +40 % para T = 100 y +36 % para T = 500. Con lluvias muy intensas el suelo se satura igual, con o sin vegetación.
 
+## Dónde actuar primero
+
+Saber que aumenta la escorrentía no basta. La pregunta práctica tras un incendio es **dónde actuar primero**, con recursos limitados y antes de las lluvias de otoño. Siguiendo la lógica de las evaluaciones de emergencia post-incendio (como los equipos BAER de EE. UU.), cada subcuenca se puntúa con dos componentes:
+
+- **Peligro:** la escorrentía extra que genera con la tormenta de 100 años y sus laderas quemadas en pendiente.
+- **Valores en riesgo:** lo que tiene aguas abajo, es decir, edificios del Catastro y vías y cruces con arroyos de OpenStreetMap en zona de susceptibilidad alta.
+
+Cada edificio o cruce se reparte entre las subcuencas según cuánta agua extra le llega de cada una por la red de drenaje.
+
+El resultado:
+- **Prioridad muy alta:** 2 gargantas al suroeste de Navaluenga. Una es la que más agua extra aporta (unos 110 000 m³); la otra tiene 47 edificios expuestos aguas abajo.
+- **Prioridad alta:** otras 2 subcuencas.
+- **Laderas a proteger:** 4,9 km², candidatas a acolchado (*mulching*) o barreras.
+- **Cruces a revisar:** 10 cruces de pistas con arroyos, que recibirían entre un 61 % y un 116 % más de agua.
+
+![Prioridad de actuación por subcuencas](figuras/priorizacion.png)
+
 ![Índice de susceptibilidad antes y después del incendio](figuras/indice_antes_despues.png)
 
 ## Método
@@ -35,6 +52,7 @@ El efecto relativo del incendio baja a medida que la tormenta es más extrema: +
 | 6 | `qgis/06_exportar_visor.py` | Exporta las capas a PNG y GeoJSON para la web |
 | 7 | `qgis/07_animacion_escorrentia.py` | Red de flujo D8 con tiempos de paso (NRCS) e hidrograma de la tormenta de 100 años |
 | 8 | `qgis/08_vegetacion_sentinel2.py` | Sentinel-2 L2A (AWS Open Data) en falso color infrarrojo y pérdida de NDVI |
+| 9 | `qgis/09_priorizacion.py` | Priorización post-incendio por subcuencas: √(peligro × exposición), con la exposición en escala logarítmica. Además, laderas a proteger y cruces vía-cauce a revisar |
 | 10 | `qgis/10_validacion.py` | Validación frente al SNCZI y sensibilidad de los pesos AHP |
 
 Los resúmenes numéricos de cada fase están en [`resumenes/`](resumenes/).
@@ -62,6 +80,7 @@ Los resúmenes numéricos de cada fase están en [`resumenes/`](resumenes/).
 Es una web estática hecha con Leaflet, sin servidor ni base de datos. Permite:
 - comparar con un deslizador la susceptibilidad y la vegetación (Sentinel-2 en falso color infrarrojo) antes y después del incendio;
 - ver la severidad del incendio y el aumento de la escorrentía en los cauces;
+- ver la **prioridad de actuación** por subcuencas, con una ficha para cada una (qué genera, qué hay aguas abajo y qué medidas convienen) y los cruces a revisar;
 - superponer las zonas inundables oficiales del SNCZI (WMS de IDEE);
 - seguir la **animación**, en la que cada partícula equivale a 100 m³ de agua que el suelo no puede absorber. Las partículas bajan por la red de flujo en tiempo real y el hidrograma de Navaluenga se va dibujando a la vez.
 
@@ -71,6 +90,7 @@ Es una web estática hecha con Leaflet, sin servidor ni base de datos. Permite:
 3. **β cerca del límite entre regiones:** la cuenca está cerca del límite entre las regiones 31 y 24. Con la 24, el caudal T100 sería de 102 → 156 m³/s.
 4. **Grupos de suelo:** SoilGrids no recoge los suelos poco profundos sobre granito.
 5. **Factores de reducción de P₀:** los factores por severidad son un criterio propio.
+6. **Priorización:** los pesos y los umbrales son un criterio propio. Faltan el inventario oficial de obras de drenaje y las captaciones de agua, y una priorización real necesita visita de campo.
 
 ## Cómo reproducirlo
 - **Software:** QGIS 3.44 (con GRASS), GDAL, numpy y matplotlib.
@@ -85,5 +105,6 @@ Es una web estática hecha con Leaflet, sin servidor ni base de datos. Permite:
 - ESA WorldCover 2021 (CC-BY 4.0).
 - SoilGrids © ISRIC (CC-BY 4.0).
 - SNCZI © MITECO.
+- Edificios: Dirección General del Catastro (INSPIRE).
 - © OpenStreetMap (ODbL).
 - Norma 5.2-IC (Orden FOM/298/2016).

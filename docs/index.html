@@ -48,6 +48,14 @@
       <span class="muestra" style="background:#f46d43"></span> Susceptibilidad a inundación</label>
     <div class="leyenda" id="leyenda-clases"></div>
 
+    <h2>🎯 Dónde actuar primero</h2>
+    <p class="nota" style="margin-top:0">Con recursos limitados y antes de las lluvias de otoño, ¿qué zonas conviene tratar
+      primero? Cada subcuenca se puntúa por su <b>peligro</b> (agua extra con la tormenta de 100 años y laderas quemadas en
+      pendiente) y por lo que tiene <b>aguas abajo</b> (edificios, vías y cruces con arroyos).</p>
+    <label class="capa titulo-capa"><input type="checkbox" id="ver-prioridad">
+      <span class="muestra" style="background:#d7301f"></span> Prioridad de actuación</label>
+    <div class="explicacion" id="info-prioridad"></div>
+
     <h2>Otras capas</h2>
     <label class="capa"><input type="checkbox" id="ver-aumento" checked>
       <span class="muestra degradado"></span> Aumento de la escorrentía en los cauces</label>
@@ -77,6 +85,10 @@
         <li><strong>Tormenta de proyecto:</strong> norma 5.2-IC (Orden FOM/298/2016). Lluvia diaria de 100 años del mapa
           «Máximas lluvias diarias en la España peninsular» (P̄ = 70 mm, Cv = 0,35 → P<sub>d</sub> = 155 mm), coeficiente
           corrector β de la región 31 (tabla 2.5) y caudal con el método racional.</li>
+        <li><strong>Priorización:</strong> por subcuenca, √(peligro × exposición). Peligro: escorrentía extra con la
+          tormenta T100 y laderas con severidad moderada-alta o alta y pendiente ≥ 15°. Exposición: edificios del Catastro y vías de
+          OpenStreetMap en zona de susceptibilidad alta, repartidos entre las subcuencas según cuánta agua extra les
+          llega de cada una por la red de flujo.</li>
         <li><strong>Validación:</strong> curva ROC frente a la zona inundable T100 del SNCZI y sensibilidad de los pesos
           AHP (uno a uno y Monte Carlo).</li>
       </ol>
@@ -94,7 +106,7 @@
     </ul>
 
     <p class="creditos">Datos: MDT05 © IGN (CC-BY 4.0 scne.es) · Copernicus Sentinel-2 (vía AWS Open Data) · ESA WorldCover 2021 ·
-      SoilGrids (ISRIC) · SNCZI (MITECO, vía IDEE) · © OpenStreetMap.</p>
+      SoilGrids (ISRIC) · SNCZI (MITECO, vía IDEE) · Edificios: Catastro (INSPIRE) · © OpenStreetMap.</p>
   </aside>
 
   <!-- ========== MAPA ========== -->
@@ -105,6 +117,7 @@
   <script src="datos/capas.js"></script>
   <script src="datos/vegetacion.js"></script>
   <script src="datos/validacion.js"></script>
+  <script src="datos/prioridad.js"></script>
   <script src="app.js"></script>
 </body>
 </html>

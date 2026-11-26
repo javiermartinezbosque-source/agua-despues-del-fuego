@@ -200,7 +200,7 @@ function aplicarModo() {
   capaAntes.remove(); capaDespues.remove();
   poner(capaAntes, verAntes && conSusc);
   poner(capaDespues, verDespues && conSusc);
-  divisor.classList.toggle("oculto", modo !== "comparar");
+  divisor.classList.toggle("oculto", modo !== "comparar" || !(conVeg || conSusc));   // nada que comparar
   recortar();
 }
 document.querySelectorAll('input[name="modo"], #ver-vegetacion, #ver-susceptibilidad')
@@ -234,5 +234,88 @@ enlazar("ver-aumento", capaAumento);
 enlazar("ver-severidad", capaSeveridad);
 enlazar("ver-snczi", capaSnczi);
 enlazar("ver-cauces", capaCauces);
+
+
+// ---------- 7. Dónde actuar primero (fase 9) ----------
+if (typeof PRIORIDAD !== "undefined") {
+  mapa.createPane("prioridad").style.zIndex = 415;      // encima de antes/después, debajo de cauces y pueblos
+  const COL_PRIO = { "Muy alta": "#d7301f", "Alta": "#fc8d59", "Media": "#fdcc8a", "Baja": "#fef0d9" };
+  const CONSEJO = {
+    "Muy alta": "Actuar primero: acolchado (mulching) de las laderas marcadas, barreras de troncos o fajinas en las vaguadas y limpieza de los cruces aguas abajo.",
+    "Alta": "Actuar a continuación, con las mismas medidas que en las de prioridad muy alta.",
+    "Media": "Vigilar: revisar cauces y cruces después de las primeras lluvias.",
+    "Baja": "Sin actuación urgente."
+  };
+  const fmtN = (x, d = 0) => x.toLocaleString("es-ES", { maximumFractionDigits: d, minimumFractionDigits: d });
+  const PR = PRIORIDAD.resumen;
+  const porId = {};
+
+  const capaSub = L.geoJSON(PRIORIDAD.subcuencas, {
+    pane: "prioridad",
+    style: f => ({ color: "#333", weight: 1, fillColor: COL_PRIO[f.properties.prioridad],
+                   fillOpacity: f.properties.prioridad === "Baja" ? 0.25 : 0.55 }),
+    onEachFeature: (f, capa) => {
+      const p = f.properties;
+      porId[p.id] = capa;
+      capa.bindPopup(`
+        <div class="popup">
+          <h3>${p.puesto}.º — prioridad <span class="clase" style="background:${COL_PRIO[p.prioridad]};color:${p.prioridad === "Baja" || p.prioridad === "Media" ? "#333" : "#fff"}">${p.prioridad.toLowerCase()}</span></h3>
+          <p>Subcuenca de ${fmtN(p.area_km2, 1)} km², al ${p.referencia}. Quemada en un <b>${fmtN(p.quemado_pct)} %</b>.</p>
+          <p>Con la tormenta de 100 años genera <b>${fmtN(p.dv_m3 / 1000)} mil m³ más</b> de agua que antes del incendio.</p>
+          <p>Laderas quemadas en pendiente (severidad moderada-alta o alta, ≥ 15°): <b>${fmtN(p.laderas_km2, 2)} km²</b>.</p>
+          <p>Aguas abajo, en zona de susceptibilidad alta (repartido según el agua que aporta):
+            <b>${fmtN(p.edificios_eq)}</b> edificios y <b>${fmtN(p.cruces_eq)}</b> cruces de vías con arroyos.</p>
+          <div class="consejo">${CONSEJO[p.prioridad]}</div>
+        </div>`);
+    }
+  });
+  const capaLaderas = L.imageOverlay("datos/tratamiento.png", PR.laderas_limites, { pane: "prioridad", opacity: 0.9 });
+  const capaCruces = L.layerGroup(PRIORIDAD.cruces.map(c => L.marker([c.coords[1], c.coords[0]], {
+    pane: "encima",
+    icon: L.divIcon({ className: "", html: `<div class="marca-cruce"><span>${c.puesto}</span></div>`, iconSize: [18, 18], iconAnchor: [9, 9] })
+  }).bindPopup(`
+    <div class="popup">
+      <h3>Cruce n.º ${c.puesto}: ${c.tipo === "cruce_pista" ? "pista" : "carretera o calle"} sobre un arroyo</h3>
+      <p>Drena ${fmtN(c.cuenca_km2, 1)} km². Con la tormenta de 100 años le llegarían <b>${fmtN(c.m3_extra / 1000)} mil m³ más</b>
+        de agua${c.aumento_pct != null ? ` (<b>+${c.aumento_pct} %</b>)` : ""}, además de ceniza, tierra y ramas.</p>
+      <div class="consejo">Revisar la obra de paso (alcantarilla o badén) y limpiarla antes de las lluvias: si se tapona,
+        el agua corta la pista o la desborda.</div>
+    </div>`)));
+
+  const top = PRIORIDAD.subcuencas.features.map(f => f.properties).sort((a, b) => a.puesto - b.puesto);
+  const n = c => top.filter(p => p.prioridad === c).length;
+  document.getElementById("info-prioridad").innerHTML = `
+    ${["Muy alta", "Alta", "Media", "Baja"].map(c => `<div><span class="muestra" style="background:${COL_PRIO[c]};border:1px solid #bbb"></span>${c} (${n(c)} subcuencas)</div>`).join("")}
+    <div><span class="muestra" style="background:#8c2d04"></span>Laderas a proteger: ${fmtN(PR.laderas_km2, 1)} km²</div>
+    <div><span class="muestra" style="background:#2166ac;transform:rotate(45deg);width:11px;height:11px"></span>Cruces vía-arroyo a revisar (los 10 con más agua extra)</div>
+    <ol class="ranking">${top.slice(0, 4).map(p => `
+      <li data-id="${p.id}"><span class="puesto" style="background:${COL_PRIO[p.prioridad]};color:${p.prioridad === "Muy alta" ? "#fff" : "#333"}">${p.puesto}</span>
+        <span><b>Al ${p.referencia}</b> · ${fmtN(p.quemado_pct)} % quemada<br>
+        +${fmtN(p.dv_m3 / 1000)} mil m³ · ${fmtN(p.edificios_eq)} edificios y ${fmtN(p.cruces_eq)} cruces aguas abajo</span></li>`).join("")}
+    </ol>
+    <p class="nota">Toca una fila para verla en el mapa. Edificios del Catastro y vías de OpenStreetMap. Es orientativo:
+      una priorización real necesita visita de campo y los inventarios de la administración.</p>`;
+  document.querySelectorAll(".ranking li").forEach(li => li.addEventListener("click", () => {
+    const capa = porId[li.dataset.id];
+    mapa.fitBounds(capa.getBounds(), { padding: [40, 40] });
+    capa.openPopup(capa.getBounds().getCenter());
+  }));
+
+  const casilla = document.getElementById("ver-prioridad");
+  const info = document.getElementById("info-prioridad");
+  const actualizar = () => {
+    const si = casilla.checked;
+    [capaSub, capaLaderas, capaCruces].forEach(c => si ? c.addTo(mapa) : c.remove());
+    info.style.display = si ? "" : "none";
+    if (si) {     // para que se lea bien, apaga las capas que se superponen
+      ["ver-susceptibilidad", "ver-aumento"].forEach(id => {
+        const c = document.getElementById(id);
+        if (c.checked) { c.checked = false; c.dispatchEvent(new Event("change")); }
+      });
+    }
+  };
+  casilla.addEventListener("change", actualizar);
+  actualizar();
+}
 
 aplicarModo();

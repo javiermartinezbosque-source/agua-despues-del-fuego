@@ -1,0 +1,33 @@
+DÓNDE ACTUAR PRIMERO — priorización post-incendio por subcuencas (orientativo)
+Tormenta de proyecto T100: 91 mm · peligro = 0.6·ΔV + 0.4·laderas
+Valores en riesgo: 55 edificios (Catastro) y 1.1 km de vías (OSM) en susceptibilidad alta/muy alta · 56 cruces vía-cauce (10 de carretera o calle)
+
+ #   id   km²  quem%    ΔV m³  lad km²  peligro  expos.  índice  prioridad  edif  vía m cruces
+ 1  226  5.98     92   109897     1.58     1.00    0.56    0.75  Muy alta    2.2      9    9.0
+ 2  126  5.58     57    55631     0.69     0.48    1.00    0.69  Muy alta   47.0    933   14.0
+ 3  214  3.34     90    72541     1.41     0.75    0.52    0.62  Alta        0.4      6    8.8
+ 4  222  2.34     86    50909     1.20     0.58    0.35    0.45  Alta        0.3      4    3.6
+ 5  212  2.57     95    56180     0.47     0.43    0.46    0.44  Media       0.3      4    6.6
+ 6  220  3.14     84    64333     1.56     0.75    0.25    0.43  Media       0.3      5    1.7
+ 7  224  2.52     93    58294     1.40     0.67    0.09    0.25  Baja        0.3      5    0.2
+ 8  216  1.09     79    15881     0.30     0.16    0.32    0.23  Baja        0.1      1    3.0
+ 9  208  1.01     87    12918     0.03     0.08    0.25    0.14  Baja        1.1      1    1.0
+10  210  0.84     66     7447     0.04     0.05    0.02    0.04  Baja        0.0      1    0.1
+11  130  8.46      1      412     0.00     0.00    0.27    0.02  Baja        0.0    130    1.0
+12  132  2.10     36     8501     0.00     0.05    0.01    0.02  Baja        0.0      1    0.0
+13  218  0.14     95     2375     0.02     0.02    0.01    0.01  Baja        0.0      0    0.0
+14  134  0.57     38     3438     0.01     0.02    0.00    0.01  Baja        0.0      0    0.0
+15  128  0.24     31      575     0.00     0.00    0.00    0.00  Baja        0.0      0    0.0
+
+Laderas a proteger en subcuencas de prioridad alta/muy alta: 4.88 km²
+Cruces vía-cauce con más escorrentía extra (km² efectivos que llegan):
+   1. cruce_pista      subcuenca  208 · cuenca   16.7 km² · +3.70 km² · [-4.74998, 40.3993]
+   2. cruce_pista      subcuenca  210 · cuenca    6.6 km² · +1.49 km² · [-4.75654, 40.38875]
+   3. cruce_pista      subcuenca  218 · cuenca    4.9 km² · +1.28 km² · [-4.75483, 40.37292]
+   4. cruce_pista      subcuenca  226 · cuenca    5.8 km² · +1.20 km² · [-4.73156, 40.40237]
+   5. cruce_pista      subcuenca  226 · cuenca    3.2 km² · +0.65 km² · [-4.73815, 40.3975]
+   6. cruce_pista      subcuenca  214 · cuenca    2.6 km² · +0.65 km² · [-4.76058, 40.38112]
+   7. cruce_pista      subcuenca  222 · cuenca    2.2 km² · +0.51 km² · [-4.75433, 40.36717]
+   8. cruce_pista      subcuenca  212 · cuenca    1.0 km² · +0.30 km² · [-4.76414, 40.38224]
+   9. cruce_pista      subcuenca  212 · cuenca    1.4 km² · +0.30 km² · [-4.76342, 40.38162]
+  10. cruce_pista      subcuenca  214 · cuenca    0.7 km² · +0.29 km² · [-4.76495, 40.37718]
