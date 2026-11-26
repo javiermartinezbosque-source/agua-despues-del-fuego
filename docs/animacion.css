@@ -1,0 +1,92 @@
+/* ---------- Estilos propios de la animación (se suman a style.css) ---------- */
+.volver { margin: 0 0 10px; font-size: 13px; }
+.volver a { color: #0d4f7a; }
+
+/* Reloj y reproductor */
+.reloj { display: flex; justify-content: space-between; align-items: center; margin: 14px 0 6px; }
+.reloj b { font-size: 24px; color: #0d4f7a; font-variant-numeric: tabular-nums; }
+.lluvia {
+  font-size: 13px; padding: 3px 9px; border-radius: 10px;
+  background: #dbeaf6; color: #0d4f7a; transition: opacity .3s;
+}
+.lluvia.parada { opacity: .4; }
+.controles { display: flex; align-items: center; gap: 10px; }
+.controles button {
+  width: 42px; height: 42px; border-radius: 50%; border: none; cursor: pointer;
+  background: #0d4f7a; color: #fff; font-size: 18px; flex-shrink: 0;
+}
+.controles button.chico { width: 32px; height: 32px; font-size: 16px; background: #5d7f96; }
+.controles button:hover { background: #136aa3; }
+.controles input[type=range] { flex: 1; accent-color: #0d4f7a; min-width: 0; }
+.velocidad { font-size: 12.5px; color: #4a5b66; margin-top: 6px; }
+.velocidad label { margin-left: 6px; cursor: pointer; }
+
+/* Clave de lectura */
+.clave { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.45; }
+.clave p { margin: 0 0 10px; }
+.punto-muestra {
+  flex-shrink: 0; width: 8px; height: 8px; margin-top: 5px; border-radius: 2px;
+  background: #7a9fd0;
+}
+.leyenda-agua { display: flex; align-items: center; gap: 8px; font-size: 12px; margin: 0 0 12px; color: #4a5b66; }
+.leyenda-agua .barra-color {
+  flex: 1; height: 10px; border-radius: 3px;
+  background: linear-gradient(90deg, #a9c3e6, #5f8ccc, #23559f, #0a3a8c, #072a66);
+}
+
+/* Hidrograma */
+#hidrograma { width: 100%; height: auto; background: #f7fafc; border-radius: 6px; }
+#hidrograma text { font-size: 10px; fill: #4a5b66; font-family: inherit; }
+#hidrograma .eje { stroke: #b9c6cf; stroke-width: 1; }
+#hidrograma .rejilla { stroke: #e3eaef; stroke-width: 1; }
+#hidrograma .pre { fill: none; stroke: #2f8f6f; stroke-width: 2; }
+#hidrograma .post { fill: none; stroke: #c0392b; stroke-width: 2.2; }
+#hidrograma .lluvia-zona { fill: #dbeaf6; }
+#hidrograma .cursor { stroke: #0d4f7a; stroke-width: 1.5; stroke-dasharray: 3 2; }
+#hidrograma .punto-pre { fill: #2f8f6f; }
+#hidrograma .punto-post { fill: #c0392b; }
+.cifras { margin: 8px 0 14px; }
+.cifra.verde b { color: #2f8f6f; }
+.cifras .contraste { grid-column: 1 / -1; margin: 6px 0 0; font-size: 12px; line-height: 1.45; color: #555; }
+
+/* Base aclarada y casi gris para que el agua (azul) resalte */
+.leaflet-tile-pane { filter: grayscale(.75) brightness(1.25) contrast(.7); }
+.lienzo-agua { position: absolute; pointer-events: none; }
+.leaflet-zoom-anim .lienzo-agua { visibility: hidden; }
+
+/* Relato guiado sobre el mapa */
+#relato {
+  position: absolute; z-index: 850; left: 50%; bottom: 26px; transform: translateX(-50%);
+  width: min(560px, calc(100% - 32px));
+  background: rgba(13, 25, 35, .88); color: #eef6fb; border-radius: 10px;
+  padding: 12px 16px; box-shadow: 0 4px 16px rgba(0, 0, 0, .45);
+}
+#relato-texto { margin: 0 0 10px; font-size: 15px; line-height: 1.45; min-height: 2.9em; }
+#relato-texto b { color: #fff; }
+#relato-texto .rojo { color: #ff8a7a; }
+.vivo { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.vivo-col { display: flex; flex-direction: column; }
+.vivo-titulo { font-size: 12px; text-transform: uppercase; letter-spacing: .4px; opacity: .85; }
+.vivo-col b { font-size: 26px; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.vivo-col.pre b { color: #6fe0b8; }
+.vivo-col.post b { color: #ff8a7a; }
+.unidad { font-size: 12px; opacity: .8; }
+.barra { height: 7px; background: rgba(255, 255, 255, .15); border-radius: 4px; margin: 6px 0 3px; overflow: hidden; }
+.barra div { height: 100%; width: 0; border-radius: 4px; }
+#barra-pre { background: #6fe0b8; }
+#barra-post { background: #ff8a7a; }
+.vivo-acum { font-size: 12px; opacity: .85; font-variant-numeric: tabular-nums; }
+
+/* Aviso de carga */
+#cargando {
+  position: absolute; z-index: 900; left: 50%; top: 45%; transform: translate(-50%, -50%);
+  background: #fff; padding: 10px 16px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,.3);
+  font-size: 14px;
+}
+#cargando.oculto { display: none; }
+
+@media (max-width: 760px) {
+  #relato { bottom: 10px; padding: 10px 12px; }
+  #relato-texto { font-size: 13.5px; }
+  .vivo-col b { font-size: 20px; }
+}

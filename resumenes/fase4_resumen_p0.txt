@@ -1,0 +1,18 @@
+UMBRAL DE ESCORRENTÍA P0 (norma 5.2-IC) — cuenca piloto
+
+Cobertura (WorldCover 2021):
+   Arbolado       40.6 %
+   Matorral        5.2 %
+   Herbáceas      53.0 %
+   Cultivos        0.2 %
+   Urbano          0.7 %
+   Suelo desnudo   0.3 %
+Grupo hidrológico de suelo (SoilGrids + tabla 2.4):
+   Grupo A         0.0 %
+   Grupo B        99.7 %
+   Grupo C         0.3 %
+   Grupo D         0.0 %
+
+P0 medio en la cuenca:      antes  33.4 mm   después  23.1 mm
+P0 medio en la zona quemada: antes  35.7 mm   después  18.9 mm
+Reducción media de P0 en la zona quemada: 47 %

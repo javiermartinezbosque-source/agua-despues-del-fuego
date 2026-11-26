@@ -1,0 +1,24 @@
+VALIDACIÓN DEL ÍNDICE DE SUSCEPTIBILIDAD — cuenca piloto
+Zona inundable SNCZI T100 dentro del piloto: 0.66 km² (WMS IDEE, capa NZ.Flood.FluvialT100)
+
+AUC (curva ROC):
+  toda la cuenca:     antes 0.917 · después 0.917
+  corredor de 1000 m: antes 0.867 · después 0.866
+
+Reparto de la zona inundable SNCZI por clase del índice (antes): Muy baja 0.7 %, Baja 23.2 %, Media 39.1 %, Alta 26.1 %, Muy alta 10.9 %
+  en Media o más: 76.1 % · en Alta o más: 37.0 %
+  de la superficie Alta o Muy alta, dentro del SNCZI: 13.7 %
+
+SENSIBILIDAD AHP (pesos ±20 %):
+  hand         ×0.8: cambia de clase  6.22 % · AUC corredor 0.879
+  hand         ×1.2: cambia de clase  3.65 % · AUC corredor 0.856
+  escorrentia  ×0.8: cambia de clase  4.59 % · AUC corredor 0.867
+  escorrentia  ×1.2: cambia de clase  5.09 % · AUC corredor 0.867
+  distancia    ×0.8: cambia de clase  1.60 % · AUC corredor 0.857
+  distancia    ×1.2: cambia de clase  2.06 % · AUC corredor 0.876
+  pendiente    ×0.8: cambia de clase  1.07 % · AUC corredor 0.868
+  pendiente    ×1.2: cambia de clase  1.16 % · AUC corredor 0.867
+  twi          ×0.8: cambia de clase  0.61 % · AUC corredor 0.868
+  twi          ×1.2: cambia de clase  1.30 % · AUC corredor 0.866
+  Monte Carlo (1000 combinaciones): cambia de clase 2.84 % de media (p95 5.57 %) · AUC corredor 0.854–0.882
+  Celdas Alta/Muy alta que lo siguen siendo en ≥ 90 % de las combinaciones: 72.8 %

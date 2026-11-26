@@ -1,0 +1,11 @@
+VEGETACIÓN ANTES Y DESPUÉS DEL INCENDIO — cuenca piloto
+Antes: 2026-07-16 · Después: 2026-09-14 (Sentinel-2 L2A, tesela 30TUK)
+NDVI medio de la cuenca: 0.45 → 0.31
+NDVI medio en lo quemado: 0.50 → 0.29
+Superficie con caída de NDVI ≥ 0.2: 12.7 km² (32 % de la cuenca)
+NDVI medio por clase de severidad (antes → después):
+  sin quemar     0.37 → 0.35  (15.3 km²)
+  baja           0.55 → 0.43  (6.2 km²)
+  moderada-baja  0.47 → 0.30  (6.5 km²)
+  moderada-alta  0.44 → 0.21  (7.3 km²)
+  alta           0.58 → 0.21  (4.7 km²)

@@ -1,0 +1,4 @@
+Escorrentía aportada aguas arriba (km² efectivos = Σ área × C), T100:
+  Garganta quemada principal (17 km²), en su desembocadura: antes 3.17 · después 5.20  (+64 %)
+  Garganta quemada de 6 km², en su desembocadura: antes 0.54 · después 0.90  (+66 %)
+  Alberche en Navaluenga: antes 69.13 · después 76.85  (+11 %)

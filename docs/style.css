@@ -1,0 +1,96 @@
+/* ---------- Estructura: panel a la izquierda, mapa a la derecha ---------- */
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: #1d2a33;
+  background: #f3f6f8;
+}
+
+#panel {
+  width: 330px;
+  padding: 18px 20px;
+  overflow-y: auto;
+  background: #ffffff;
+  border-right: 1px solid #d9e1e6;
+  font-size: 14px;
+}
+
+#mapa { flex: 1; height: 100vh; position: relative; }
+
+/* ---------- Textos ---------- */
+h1 { margin: 0 0 6px; font-size: 22px; color: #0d4f7a; }
+h2 { font-size: 14px; margin: 20px 0 8px; color: #0d4f7a; text-transform: uppercase; letter-spacing: .4px; }
+.subtitulo { margin: 0 0 12px; color: #4a5b66; line-height: 1.4; }
+.nota { font-size: 12px; color: #5d6d77; line-height: 1.4; }
+.aviso {
+  font-size: 12.5px; line-height: 1.4;
+  background: #fff4d6; border: 1px solid #f0c75e; color: #6b4e00;
+  padding: 8px 10px; border-radius: 6px;
+}
+.creditos { font-size: 11px; color: #7a8a93; margin-top: 18px; }
+.boton-animacion {
+  display: block; margin-top: 12px; padding: 9px 12px; border-radius: 6px; text-align: center;
+  background: #0d4f7a; color: #fff; text-decoration: none; font-weight: 600; font-size: 13.5px;
+}
+.boton-animacion:hover { background: #136aa3; }
+
+/* ---------- Cifras clave ---------- */
+.cifras { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.cifra { background: #eef4f8; border-radius: 6px; padding: 8px; }
+.cifra b { display: block; font-size: 20px; color: #0d4f7a; }
+.cifra span { font-size: 11.5px; color: #4a5b66; line-height: 1.3; display: block; }
+.cifra.fuego b { color: #b3261e; }
+
+/* ---------- Controles ---------- */
+.modos { display: flex; flex-wrap: wrap; gap: 6px; }
+.modos label {
+  border: 1px solid #0d4f7a; border-radius: 6px; padding: 5px 8px;
+  cursor: pointer; font-size: 13px;
+}
+.modos input { margin: 0 4px 0 0; }
+.capa { display: flex; align-items: center; gap: 8px; margin: 6px 0; cursor: pointer; font-size: 13px; }
+.muestra { width: 14px; height: 14px; border-radius: 3px; flex-shrink: 0; }
+.muestra.degradado { background: linear-gradient(90deg, #efedf5, #9e9ac8, #3f007d); }
+.muestra.linea { height: 3px; background: #9fb7cc; }
+
+.titulo-capa { font-weight: 600; margin-top: 12px; }
+.explicacion { margin: 2px 0 6px 22px; font-size: 12.5px; }
+.explicacion div { display: flex; align-items: center; gap: 8px; margin: 3px 0; }
+.explicacion .nota { margin: 6px 0 0; }
+.leyenda { margin: 4px 0 0 22px; }
+.leyenda div { display: flex; align-items: center; gap: 8px; font-size: 12.5px; margin: 3px 0; }
+
+details summary { cursor: pointer; color: #0d4f7a; }
+.metodo { padding-left: 18px; font-size: 12.5px; line-height: 1.45; }
+.enlaces { padding-left: 18px; font-size: 13px; line-height: 1.7; }
+.enlaces a { color: #0d4f7a; }
+
+/* ---------- Comparador antes / después ---------- */
+#divisor {
+  position: absolute; top: 0; bottom: 0; left: 50%;
+  width: 4px; margin-left: -2px;
+  background: #ffffff; box-shadow: 0 0 4px rgba(0, 0, 0, .6);
+  z-index: 800; cursor: ew-resize;
+}
+#divisor span {
+  position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+  white-space: nowrap; background: #ffffff; padding: 3px 8px; border-radius: 10px;
+  font-size: 12px; box-shadow: 0 0 4px rgba(0, 0, 0, .4);
+}
+#divisor.oculto { display: none; }
+
+/* ---------- Ventanas emergentes ---------- */
+.popup h3 { margin: 0 0 4px; font-size: 15px; }
+.popup p { margin: 4px 0; }
+.popup .clase { display: inline-block; padding: 1px 8px; border-radius: 10px; color: #fff; font-size: 12px; }
+
+/* ---------- Móvil ---------- */
+@media (max-width: 760px) {
+  body { flex-direction: column; height: auto; }
+  #panel { width: 100%; border-right: none; border-bottom: 1px solid #d9e1e6; }
+  #mapa { height: 75vh; flex: none; }
+}

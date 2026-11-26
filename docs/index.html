@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Riesgo de inundación post-incendio — Navaluenga</title>
+
+  <!-- Leaflet (librería de mapas) -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- ========== PANEL LATERAL ========== -->
+  <aside id="panel">
+    <h1>💧 Agua después del fuego</h1>
+    <p class="subtitulo">Susceptibilidad a inundación tras el incendio de Burgohondo – Valle del Tiétar (julio-agosto 2026).
+      Cuenca piloto: Alberche entre Burgohondo y Navaluenga (Ávila).</p>
+
+    <div class="aviso">
+      ⚠️ <strong>Mapa orientativo</strong>, hecho con fines educativos. <strong>No es un aviso ni una
+      zonificación oficial.</strong> Ante lluvias intensas sigue siempre a las fuentes oficiales (abajo).
+    </div>
+
+    <!-- Cifras clave: se rellenan desde app.js con RESUMEN -->
+    <a class="boton-animacion" href="animacion.html">🌧️ Ver la animación: cómo baja el agua →</a>
+
+    <h2>En pocas cifras</h2>
+    <div id="cifras" class="cifras"></div>
+
+    <h2>Antes y después del incendio</h2>
+    <div class="modos">
+      <label><input type="radio" name="modo" value="pre"> Antes</label>
+      <label><input type="radio" name="modo" value="post"> Después</label>
+      <label><input type="radio" name="modo" value="comparar" checked> Comparar ↔</label>
+    </div>
+    <p class="nota">En «Comparar», arrastra la línea blanca del mapa: a la izquierda, antes del incendio;
+      a la derecha, después. Vale para las dos capas de abajo.</p>
+
+    <label class="capa titulo-capa"><input type="checkbox" id="ver-vegetacion">
+      <span class="muestra" style="background:linear-gradient(90deg,#c8323c,#3d4f4a)"></span>
+      Vegetación vista por satélite</label>
+    <div class="explicacion" id="info-vegetacion"></div>
+
+    <label class="capa titulo-capa"><input type="checkbox" id="ver-susceptibilidad" checked>
+      <span class="muestra" style="background:#f46d43"></span> Susceptibilidad a inundación</label>
+    <div class="leyenda" id="leyenda-clases"></div>
+
+    <h2>Otras capas</h2>
+    <label class="capa"><input type="checkbox" id="ver-aumento" checked>
+      <span class="muestra degradado"></span> Aumento de la escorrentía en los cauces</label>
+    <p class="nota" style="margin:0 0 4px 22px">Violeta claro: &lt; 5 % · oscuro: &gt; 75 % más agua que antes del incendio.</p>
+    <label class="capa"><input type="checkbox" id="ver-severidad">
+      <span class="muestra" style="background:#f46d43"></span> Severidad del incendio</label>
+    <label class="capa"><input type="checkbox" id="ver-snczi">
+      <span class="muestra" style="background:#3c78d8"></span> Zonas inundables oficiales (SNCZI, T = 100 años)</label>
+    <label class="capa"><input type="checkbox" id="ver-cauces">
+      <span class="muestra linea"></span> Red de drenaje</label>
+
+    <h2>¿Funciona? Validación</h2>
+    <div id="validacion"></div>
+
+    <h2>Cómo se hizo</h2>
+    <details>
+      <summary>Método (resumen)</summary>
+      <ol class="metodo">
+        <li><strong>Incendio:</strong> perímetro y severidad con Sentinel-2 (dNBR) en Google Earth Engine.</li>
+        <li><strong>Vegetación:</strong> Sentinel-2 L2A del 16-07-2026 y del 14-09-2026 (misma órbita) en falso color
+          infrarrojo (bandas 8-4-3), con el mismo contraste en las dos fechas, y NDVI para medir la pérdida.</li>
+        <li><strong>Relieve:</strong> MDT05 del IGN a 10 m; cauces, cuencas, HAND, TWI y pendiente con GRASS en QGIS.</li>
+        <li><strong>Escorrentía:</strong> umbral de escorrentía P₀ de la norma 5.2-IC según cobertura (ESA WorldCover),
+          suelo (SoilGrids) y pendiente. Después del fuego, P₀ baja según la severidad hasta el valor de «zona quemada».</li>
+        <li><strong>Índice:</strong> cinco factores (HAND, escorrentía aportada, distancia al cauce, pendiente y TWI)
+          puntuados de 1 a 5 y ponderados con AHP.</li>
+        <li><strong>Tormenta de proyecto:</strong> norma 5.2-IC (Orden FOM/298/2016). Lluvia diaria de 100 años del mapa
+          «Máximas lluvias diarias en la España peninsular» (P̄ = 70 mm, Cv = 0,35 → P<sub>d</sub> = 155 mm), coeficiente
+          corrector β de la región 31 (tabla 2.5) y caudal con el método racional.</li>
+        <li><strong>Validación:</strong> curva ROC frente a la zona inundable T100 del SNCZI y sensibilidad de los pesos
+          AHP (uno a uno y Monte Carlo).</li>
+      </ol>
+      <p class="nota">Limitaciones: el MDT solo cubre la hoja 0556, así que no se modela toda la cuenca del Alberche; los grupos de suelo de SoilGrids
+        no recogen los suelos poco profundos sobre granito; el índice no es un modelo hidráulico (no da calados ni
+        caudales).</p>
+    </details>
+
+    <h2>Fuentes oficiales</h2>
+    <ul class="enlaces">
+      <li><a href="https://www.aemet.es/es/eltiempo/prediccion/avisos" target="_blank" rel="noopener">AEMET — avisos meteorológicos</a></li>
+      <li><a href="https://saihtajo.chtajo.es" target="_blank" rel="noopener">SAIH Tajo — caudales en tiempo real</a></li>
+      <li><a href="https://sig.miteco.gob.es/snczi/" target="_blank" rel="noopener">Visor SNCZI — zonas inundables</a></li>
+      <li><a href="https://www.proteccioncivil.es" target="_blank" rel="noopener">Protección Civil</a> · Emergencias: <strong>112</strong></li>
+    </ul>
+
+    <p class="creditos">Datos: MDT05 © IGN (CC-BY 4.0 scne.es) · Copernicus Sentinel-2 (vía AWS Open Data) · ESA WorldCover 2021 ·
+      SoilGrids (ISRIC) · SNCZI (MITECO, vía IDEE) · © OpenStreetMap.</p>
+  </aside>
+
+  <!-- ========== MAPA ========== -->
+  <main id="mapa">
+    <div id="divisor"><span>◀ antes · después ▶</span></div>
+  </main>
+
+  <script src="datos/capas.js"></script>
+  <script src="datos/vegetacion.js"></script>
+  <script src="datos/validacion.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

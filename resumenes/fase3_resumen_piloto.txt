@@ -1,0 +1,15 @@
+CUENCA PILOTO — Alberche entre Burgohondo y Navaluenga
+Superficie de la intercuenca: 39.9 km²
+(Cuenca hasta Navaluenga dentro de la hoja: 185 km²; entra por el punto alto: 145 km²)
+Cota: 749 – 2001 m (media 1075 m)
+Pendiente media: 14.3°  ·  % con pendiente > 30°: 7 %
+Superficie con HAND < 5 m (fondo de valle): 8.92 km²
+Severidad del incendio:
+   No quemado      38.2 %
+   Baja            15.6 %
+   Moderada-baja   16.2 %
+   Moderada-alta   18.2 %
+   Alta            11.8 %
+   Sin dato         0.0 %  (agua, urbano o fuera del perímetro)
+   Quemado total: 62 %  ·  severidad moderada-alta o alta: 30 %
+(Comparación: la cuenca que entra por el punto alto está quemada en un 6 %)

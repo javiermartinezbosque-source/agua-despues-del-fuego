@@ -1,0 +1,16 @@
+TORMENTA DE PROYECTO Y MÉTODO RACIONAL (5.2-IC) — intercuenca piloto hasta Navaluenga
+A = 39.9 km² · Lc = 12.86 km · Jc = 0.095 · tc = 3.27 h · KA = 0.893 · Fa = 4.81 · Kt = 1.239
+P̄ = 70.0 mm · Cv = 0.35 · I1/Id = 10.0 · región β = 31
+
+T = 10 años: Pd = 100.7 mm · I(T,tc) = 18.02 mm/h (58.9 mm en 3.3 h)
+   central      β = 0.900 · C 0.290 → 0.433 · Q 71.9 → 107.2 m³/s (+49 %)
+   conservador  β = 0.700 · C 0.372 → 0.514 · Q 92.0 → 127.3 m³/s (+38 %)
+   region_24    β = 1.100 · C 0.230 → 0.368 · Q 56.9 → 91.2 m³/s (+60 %)
+T = 100 años: Pd = 155.4 mm · I(T,tc) = 27.82 mm/h (90.9 mm en 3.3 h)
+   central      β = 1.134 · C 0.356 → 0.499 · Q 136.0 → 190.6 m³/s (+40 %)
+   conservador  β = 0.882 · C 0.440 → 0.579 · Q 168.1 → 221.3 m³/s (+32 %)
+   region_24    β = 1.496 · C 0.268 → 0.409 · Q 102.3 → 156.3 m³/s (+53 %)
+T = 500 años: Pd = 198.2 mm · I(T,tc) = 35.48 mm/h (115.9 mm en 3.3 h)
+   central      β = 1.305 · C 0.390 → 0.532 · Q 190.0 → 259.2 m³/s (+36 %)
+   conservador  β = 1.015 · C 0.474 → 0.611 · Q 231.3 → 297.7 m³/s (+29 %)
+   region_24    β = 1.793 · C 0.287 → 0.429 · Q 139.8 → 209.1 m³/s (+50 %)

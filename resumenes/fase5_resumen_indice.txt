@@ -1,0 +1,14 @@
+ÍNDICE DE SUSCEPTIBILIDAD A INUNDACIÓN — cuenca piloto (orientativo)
+Pesos AHP: hand 0.42, escorrentia 0.26, distancia 0.16, pendiente 0.10, twi 0.06  (RC = 0.015)
+Lluvia de diseño 139 mm (PD_T100 155.4 mm, Kα 0.893), β = 1.134
+
+C medio en la cuenca: antes 0.356  ·  después 0.499
+
+Clase      antes (km²)  después (km²)
+Muy baja         29.20          29.17
+Baja              4.56           4.56
+Media             4.39           4.39
+Alta              1.38           1.35
+Muy alta          0.40           0.45
+
+Superficie que sube de clase tras el incendio: 0.13 km²

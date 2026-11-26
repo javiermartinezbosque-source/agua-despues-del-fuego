@@ -1,0 +1,135 @@
+{
+  "P_media_mm": 70.0,
+  "Cv": 0.35,
+  "I1_Id": 10.0,
+  "region": 31,
+  "area_km2": 39.93,
+  "Lc_km": 12.86,
+  "Jc": 0.095,
+  "tc_h": 3.27,
+  "KA": 0.8933,
+  "Fa": 4.81,
+  "Kt": 1.239,
+  "T": {
+    "10": {
+      "K_T": 1.438,
+      "Pd_mm": 100.7,
+      "Id_mmh": 3.75,
+      "I_mmh": 18.02,
+      "lluvia_tc_mm": 58.9,
+      "beta": {
+        "central": 0.9,
+        "conservador": 0.7,
+        "region_24": 1.1
+      },
+      "C": {
+        "central": {
+          "pre": 0.29,
+          "post": 0.433
+        },
+        "conservador": {
+          "pre": 0.372,
+          "post": 0.514
+        },
+        "region_24": {
+          "pre": 0.23,
+          "post": 0.368
+        }
+      },
+      "Q_m3s": {
+        "central": {
+          "pre": 71.9,
+          "post": 107.2
+        },
+        "conservador": {
+          "pre": 92.0,
+          "post": 127.3
+        },
+        "region_24": {
+          "pre": 56.9,
+          "post": 91.2
+        }
+      }
+    },
+    "100": {
+      "K_T": 2.22,
+      "Pd_mm": 155.4,
+      "Id_mmh": 5.78,
+      "I_mmh": 27.82,
+      "lluvia_tc_mm": 90.9,
+      "beta": {
+        "central": 1.134,
+        "conservador": 0.882,
+        "region_24": 1.496
+      },
+      "C": {
+        "central": {
+          "pre": 0.356,
+          "post": 0.499
+        },
+        "conservador": {
+          "pre": 0.44,
+          "post": 0.579
+        },
+        "region_24": {
+          "pre": 0.268,
+          "post": 0.409
+        }
+      },
+      "Q_m3s": {
+        "central": {
+          "pre": 136.0,
+          "post": 190.6
+        },
+        "conservador": {
+          "pre": 168.1,
+          "post": 221.3
+        },
+        "region_24": {
+          "pre": 102.3,
+          "post": 156.3
+        }
+      }
+    },
+    "500": {
+      "K_T": 2.831,
+      "Pd_mm": 198.2,
+      "Id_mmh": 7.38,
+      "I_mmh": 35.48,
+      "lluvia_tc_mm": 115.9,
+      "beta": {
+        "central": 1.305,
+        "conservador": 1.015,
+        "region_24": 1.793
+      },
+      "C": {
+        "central": {
+          "pre": 0.39,
+          "post": 0.532
+        },
+        "conservador": {
+          "pre": 0.474,
+          "post": 0.611
+        },
+        "region_24": {
+          "pre": 0.287,
+          "post": 0.429
+        }
+      },
+      "Q_m3s": {
+        "central": {
+          "pre": 190.0,
+          "post": 259.2
+        },
+        "conservador": {
+          "pre": 231.3,
+          "post": 297.7
+        },
+        "region_24": {
+          "pre": 139.8,
+          "post": 209.1
+        }
+      }
+    }
+  }
+}
