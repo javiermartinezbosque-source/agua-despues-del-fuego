@@ -13,9 +13,19 @@ const DUR = A.duracion_min;
 const FIN = A.total_min;
 const fmt = (n, dec = 0) => n.toLocaleString("es-ES", { maximumFractionDigits: dec, minimumFractionDigits: dec });
 
+// Modo video (para grabar la pantalla): animacion.html?video=1 (pantalla completa)
+// o ?video=45 (marco vertical 4:5). Sin panel ni controles, con portada, tormenta
+// completa en ~20 s y tarjeta final. Espacio = empezar, R = reiniciar.
+const MODO_VIDEO = new URLSearchParams(location.search).get("video");
+if (MODO_VIDEO) {
+  document.body.classList.add("modo-video");
+  if (MODO_VIDEO === "45") document.body.classList.add("formato-45");
+}
+var ajusteVideo;           // se define en la sección 9 (centra el divisor en la cuenca)
+
 
 // ---------- 1. Mapa base ----------
-const mapa = L.map("mapa", { zoomControl: true });
+const mapa = L.map("mapa", { zoomControl: !MODO_VIDEO, zoomSnap: MODO_VIDEO ? 0.25 : 1 });
 const osm = L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
   maxZoom: 18, attribution: "© OpenStreetMap"
 });
@@ -23,7 +33,7 @@ const ortofoto = L.tileLayer.wms("https://www.ign.es/wms-inspire/pnoa-ma", {
   layers: "OI.OrthoimageCoverage", format: "image/jpeg", maxZoom: 19,
   attribution: "PNOA © IGN (CC-BY 4.0 scne.es)"
 }).addTo(mapa);
-L.control.layers({ "Ortofoto PNOA": ortofoto, "OpenStreetMap": osm }, null, { position: "topright" }).addTo(mapa);
+if (!MODO_VIDEO) L.control.layers({ "Ortofoto PNOA": ortofoto, "OpenStreetMap": osm }, null, { position: "topright" }).addTo(mapa);
 L.control.scale({ imperial: false }).addTo(mapa);
 
 mapa.createPane("antes").style.zIndex = 410;
@@ -48,7 +58,11 @@ function encuadrar() {
   mapa.invalidateSize();
   // Abajo se deja sitio para el recuadro del relato
   const abajo = Math.min(document.getElementById("relato").offsetHeight + 40, mapa.getSize().y * 0.45);
-  mapa.fitBounds(capaCuenca.getBounds(), { paddingTopLeft: [20, 40], paddingBottomRight: [20, abajo], maxZoom: 14, animate: false });
+  mapa.fitBounds(capaCuenca.getBounds(), {
+    paddingTopLeft: [20, MODO_VIDEO ? 60 : 40], paddingBottomRight: [20, MODO_VIDEO ? abajo - 20 : abajo],
+    maxZoom: MODO_VIDEO ? 14.5 : 14, animate: false
+  });
+  if (ajusteVideo) ajusteVideo();
 }
 encuadrar();
 window.addEventListener("load", encuadrar);
@@ -324,20 +338,18 @@ document.getElementById("m3-part").textContent = A.m3_por_particula;
 const relato = document.getElementById("relato-texto");
 function fase(t) {
   const pico = A.post.minuto_pico;
-  if (t < 4) return [0, `Empieza la tormenta de <b>100 años</b> de periodo de retorno: <b>${fmt(A.tormenta_mm, 0)} mm en
-    ${hora(DUR)}</b> (${fmt(A.intensidad_mmh, 1)} mm/h), igual a los dos lados.`];
-  if (t < pico - 25) return [1, `Llueve. Sin incendio, el suelo y la vegetación retienen unas dos terceras partes de la
-    lluvia. <b>En lo quemado retienen mucho menos</b>: por eso a la derecha aparecen
-    <b class="rojo">${fmt(ratioPart, 1)} veces más puntos</b> de agua.`];
-  if (t < pico + 35) return [2, `<b>Máximo caudal en Navaluenga</b>, justo cuando termina la lluvia y toda la cuenca aporta
-    a la vez: <b>${fmt(A.pre.pico_m3s, 0)} m³/s</b> sin incendio y <b class="rojo">${fmt(A.post.pico_m3s, 0)} m³/s</b>
-    con incendio (<b class="rojo">+${fmt((ratioPico - 1) * 100, 0)} %</b>).`];
-  if (t < pico + 120) return [3, `Ya no llueve, pero el agua sigue bajando: las laderas se vacían en los arroyos y el
-    Alberche la lleva hacia <b>Navaluenga</b>.`];
-  return [4, `El caudal baja poco a poco. Con el incendio, a Navaluenga llegan <b class="rojo">${fmt(masAgua / 1000)} mil m³
-    más</b> de agua por la misma tormenta: unas <b>${fmt(masAgua / 2500)} piscinas olímpicas</b>.`];
+  if (t < 4) return [0, `Tormenta de <b>100 años</b>: <b>${fmt(A.tormenta_mm, 0)} mm en ${hora(DUR)}</b>,
+    igual a los dos lados.`];
+  if (t < pico - 25) return [1, `Llueve. Lo quemado retiene menos agua: a la derecha hay
+    <b class="rojo">${fmt(ratioPart, 1)} veces más puntos</b>.`];
+  if (t < pico + 35) return [2, `<b>Máximo en Navaluenga:</b> ${fmt(A.pre.pico_m3s, 0)} m³/s sin incendio y
+    <b class="rojo">${fmt(A.post.pico_m3s, 0)} m³/s</b> con incendio (<b class="rojo">+${fmt((ratioPico - 1) * 100, 0)} %</b>).`];
+  if (t < pico + 120) return [3, `Ya no llueve, pero las laderas siguen vaciándose hacia el Alberche.`];
+  return [4, `Con el incendio llegan <b class="rojo">${fmt(masAgua / 1000)} mil m³ más</b> a Navaluenga:
+    unas <b>${fmt(masAgua / 2500)} piscinas olímpicas</b>.`];
 }
 let faseActual = -1;
+let introActiva = !!MODO_VIDEO;     // en modo video, el relato lo maneja la portada hasta que empieza la lluvia
 
 
 // ---------- 7. Reloj, reproductor y bucle de dibujo ----------
@@ -350,7 +362,11 @@ deslizador.max = FIN;
 
 let pre = null, post = null;
 let t = 0, reproduciendo = true, ultimo = null, irAMinuto = null;
-const velocidad = () => Number(document.querySelector('input[name="vel"]:checked').value);  // min simulados por segundo
+// Minutos simulados por segundo real. En modo video: más pausado mientras llueve y en
+// el pico, más rápido después, para que la tormenta entera quepa en ~20 s.
+const velocidad = () => MODO_VIDEO
+  ? (t < A.post.minuto_pico + 35 ? 17 : 35)
+  : Number(document.querySelector('input[name="vel"]:checked').value);
 
 function avanzarHasta(nuevo) {
   while (t < nuevo) {
@@ -384,13 +400,13 @@ function actualizarPanel() {
   const vPre = interp(volPre, t), vPost = interp(volPost, t);
   $("q-pre").textContent = fmt(qPre, 1);
   $("q-post").textContent = fmt(qPost, 1);
-  $("v-pre").textContent = `${fmt(vPre)} m³ llegados`;
-  $("v-post").textContent = `${fmt(vPost)} m³ llegados`;
+  $("v-pre").textContent = `${fmt(vPre / 1000)} mil m³ llegados`;
+  $("v-post").textContent = `${fmt(vPost / 1000)} mil m³ llegados`;
   $("barra-pre").style.width = `${vPre / volMax * 100}%`;
   $("barra-post").style.width = `${vPost / volMax * 100}%`;
 
   const [n, texto] = fase(t);
-  if (n !== faseActual) { faseActual = n; relato.innerHTML = texto; }
+  if (n !== faseActual && !introActiva) { faseActual = n; relato.innerHTML = texto; }
 }
 
 function bucle(ahora) {
@@ -399,7 +415,7 @@ function bucle(ahora) {
     else if (reproduciendo && ultimo !== null) {
       const dtReal = Math.min((ahora - ultimo) / 1000, 0.1);     // segundos reales desde el último dibujo
       avanzarHasta(Math.min(t + dtReal * velocidad(), FIN));
-      if (t >= FIN) ponerPlay(false);
+      if (t >= FIN) { ponerPlay(false); if (MODO_VIDEO) finVideo(); }
     }
     actualizarPanel();
     const T = transformacion();
@@ -417,7 +433,8 @@ botonPlay.addEventListener("click", () => {
 $("reiniciar").addEventListener("click", () => { irAMinuto = 0; ponerPlay(true); });
 deslizador.addEventListener("input", () => { ponerPlay(false); irAMinuto = Number(deslizador.value); });
 document.addEventListener("keydown", e => {
-  if (e.code === "Space" && !(e.target.tagName === "INPUT" && e.target.type !== "range")) {
+  if (MODO_VIDEO) return;                                        // el modo video tiene sus propias teclas
+  if (e.code === "Space" &&!(e.target.tagName === "INPUT" && e.target.type !== "range")) {
     e.preventDefault(); botonPlay.click();
   }
 });
@@ -443,3 +460,72 @@ fetch("datos/red_flujo.bin")
     $("cargando").textContent = "No se pudo cargar la red de drenaje (abre la página con un servidor local).";
     console.error(err);
   });
+
+
+// ---------- 9. Modo video (?video=1 o ?video=45) ----------
+// 1) Portada sobre la imagen de satélite  2) qué es lo quemado  3) la tormenta
+// completa  4) tarjeta final con el resultado.
+function finVideo() {}
+if (MODO_VIDEO) {
+  const espera = ms => new Promise(r => setTimeout(r, ms));
+  const capa = (id, html, oculto = false) => {
+    const d = document.createElement("div");
+    d.id = id; d.className = "capa-video" + (oculto ? " oculto" : ""); d.innerHTML = html;
+    document.getElementById("mapa").appendChild(d);
+    return d;
+  };
+  const portada = capa("portada", `<div class="tarjeta">
+      <h2>Después del fuego, llega el agua</h2>
+      <p>La misma tormenta de 100 años sobre una cuenca de Ávila, <b>sin incendio</b> y <b class="rojo">con incendio</b></p>
+    </div>`);
+  const cierre = capa("cierre", `<div class="tarjeta">
+      <p>Con la misma tormenta, el incendio deja</p>
+      <p class="dato"><b class="rojo">+${fmt((ratioPico - 1) * 100, 0)} %</b> de caudal máximo</p>
+      <p class="dato"><b class="rojo">+${fmt(masAgua / 1000)} mil m³</b> de agua en Navaluenga</p>
+      <p class="chico">Simulación orientativa · enlace en el post</p>
+    </div>`, true);
+  const pista = document.createElement("div");
+  pista.id = "pista"; pista.textContent = "Espacio: empezar · R: reiniciar";
+  document.getElementById("mapa").appendChild(pista);
+  const caja = document.getElementById("relato");
+  caja.classList.add("velado");
+
+  // Divisor en el centro de la cuenca, para que los dos lados se vean igual de grandes
+  ajusteVideo = () => {
+    const x = mapa.latLngToContainerPoint(capaCuenca.getBounds().getCenter()).x;
+    posicion = x / mapa.getSize().x;
+    recortar();
+  };
+  ajusteVideo();
+
+  // Empieza con la vegetación de fondo (rojo = viva, oscuro = quemado)
+  ponerPlay(false);
+  const veg = document.getElementById("ver-vegetacion");
+  veg.checked = true; aplicarModo();
+
+  let empezado = false, terminado = false;
+  async function empezar() {
+    if (empezado || !pre) return;
+    empezado = true; pista.classList.add("oculto");
+    await espera(3000);
+    portada.classList.add("oculto");
+    relato.innerHTML = `Así se ve desde el satélite: <b>en rojo, la vegetación viva</b>; en gris oscuro,
+      <b class="rojo">lo que quemó el incendio</b>.`;
+    caja.classList.remove("velado");
+    await espera(3500);
+    veg.checked = false; aplicarModo();
+    introActiva = false; faseActual = -1;
+    ultimo = null; ponerPlay(true);
+  }
+  finVideo = async () => {
+    if (terminado) return;
+    terminado = true;
+    await espera(1500);
+    caja.classList.add("velado");
+    cierre.classList.remove("oculto");
+  };
+  document.addEventListener("keydown", e => {
+    if (e.code === "Space") { e.preventDefault(); empezar(); }
+    if (e.key === "r" || e.key === "R") location.reload();
+  });
+}
