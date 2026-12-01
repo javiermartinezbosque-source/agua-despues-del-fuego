@@ -1,0 +1,120 @@
+/* ---------- Estilos propios de la animación (se suman a style.css) ---------- */
+.volver { margin: 0 0 10px; font-size: 13px; }
+.volver a { color: #0d4f7a; }
+
+/* Reloj y reproductor */
+.reloj { display: flex; justify-content: space-between; align-items: center; margin: 14px 0 6px; }
+.reloj b { font-size: 24px; color: #0d4f7a; font-variant-numeric: tabular-nums; }
+.lluvia {
+  font-size: 13px; padding: 3px 9px; border-radius: 10px;
+  background: #dbeaf6; color: #0d4f7a; transition: opacity .3s;
+}
+.lluvia.parada { opacity: .4; }
+.controles { display: flex; align-items: center; gap: 10px; }
+.controles button {
+  width: 42px; height: 42px; border-radius: 50%; border: none; cursor: pointer;
+  background: #0d4f7a; color: #fff; font-size: 18px; flex-shrink: 0;
+}
+.controles button.chico { width: 32px; height: 32px; font-size: 16px; background: #5d7f96; }
+.controles button:hover { background: #136aa3; }
+.controles input[type=range] { flex: 1; accent-color: #0d4f7a; min-width: 0; }
+.velocidad { font-size: 12.5px; color: #4a5b66; margin-top: 6px; }
+.velocidad label { margin-left: 6px; cursor: pointer; }
+
+/* Clave de lectura */
+.clave { display: flex; gap: 10px; align-items: flex-start; font-size: 13px; line-height: 1.45; }
+.clave p { margin: 0 0 10px; }
+.punto-muestra {
+  flex-shrink: 0; width: 8px; height: 8px; margin-top: 5px; border-radius: 2px;
+  background: #7a9fd0;
+}
+.leyenda-agua { display: flex; align-items: center; gap: 8px; font-size: 12px; margin: 0 0 12px; color: #4a5b66; }
+.leyenda-agua .barra-color {
+  flex: 1; height: 10px; border-radius: 3px;
+  background: linear-gradient(90deg, #a9c3e6, #5f8ccc, #23559f, #0a3a8c, #072a66);
+}
+
+/* Hidrograma */
+#hidrograma { width: 100%; height: auto; background: #f7fafc; border-radius: 6px; }
+#hidrograma text { font-size: 10px; fill: #4a5b66; font-family: inherit; }
+#hidrograma .eje { stroke: #b9c6cf; stroke-width: 1; }
+#hidrograma .rejilla { stroke: #e3eaef; stroke-width: 1; }
+#hidrograma .pre { fill: none; stroke: #2f8f6f; stroke-width: 2; }
+#hidrograma .post { fill: none; stroke: #c0392b; stroke-width: 2.2; }
+#hidrograma .lluvia-zona { fill: #dbeaf6; }
+#hidrograma .cursor { stroke: #0d4f7a; stroke-width: 1.5; stroke-dasharray: 3 2; }
+#hidrograma .punto-pre { fill: #2f8f6f; }
+#hidrograma .punto-post { fill: #c0392b; }
+.cifras { margin: 8px 0 14px; }
+.cifra.verde b { color: #2f8f6f; }
+.cifras .contraste { grid-column: 1 / -1; margin: 6px 0 0; font-size: 12px; line-height: 1.45; color: #555; }
+
+/* Base aclarada y casi gris para que el agua (azul) resalte */
+.leaflet-tile-pane { filter: grayscale(.75) brightness(1.25) contrast(.7); }
+.lienzo-agua { position: absolute; pointer-events: none; }
+.leaflet-zoom-anim .lienzo-agua { visibility: hidden; }
+
+/* Relato guiado sobre el mapa */
+#relato {
+  position: absolute; z-index: 850; left: 50%; bottom: 26px; transform: translateX(-50%);
+  width: min(400px, calc(100% - 32px));
+  background: rgba(13, 25, 35, .78); color: #eef6fb; border-radius: 8px;
+  padding: 8px 12px; box-shadow: 0 3px 10px rgba(0, 0, 0, .35);
+}
+#relato-texto { margin: 0 0 6px; font-size: 13px; line-height: 1.4; }
+#relato-texto b { color: #fff; }
+#relato-texto .rojo { color: #ff8a7a; }
+.vivo { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.vivo-col { display: flex; flex-direction: column; }
+.vivo-fila { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
+.vivo-titulo { font-size: 10.5px; text-transform: uppercase; letter-spacing: .3px; opacity: .85; }
+.vivo-col b { font-size: 17px; font-variant-numeric: tabular-nums; line-height: 1.1; }
+.vivo-col.pre b { color: #6fe0b8; }
+.vivo-col.post b { color: #ff8a7a; }
+.unidad { font-size: 10.5px; opacity: .8; }
+.barra { height: 4px; background: rgba(255, 255, 255, .15); border-radius: 3px; margin: 4px 0 2px; overflow: hidden; }
+.barra div { height: 100%; width: 0; border-radius: 3px; }
+#barra-pre { background: #6fe0b8; }
+#barra-post { background: #ff8a7a; }
+.vivo-acum { font-size: 10.5px; opacity: .8; font-variant-numeric: tabular-nums; }
+
+/* Modo video (animacion.html?video=1 o ?video=45) */
+body.modo-video #panel { display: none; }
+body.modo-video, body.modo-video * { cursor: none !important; }
+body.formato-45 { background: #000; justify-content: center; align-items: center; overflow: hidden; }
+body.formato-45 #mapa { flex: 0 0 auto; width: min(100vw, 80vh); height: min(100vh, 125vw); }
+body.modo-video #divisor span { font-size: 13px; padding: 4px 10px; }
+#relato { transition: opacity .6s; }
+#relato.velado { opacity: 0; }
+.capa-video {
+  position: absolute; inset: 0; z-index: 860; pointer-events: none;
+  display: flex; align-items: center; justify-content: center; transition: opacity .8s;
+}
+.capa-video.oculto, #pista.oculto { opacity: 0; }
+.tarjeta {
+  background: rgba(13, 25, 35, .86); color: #eef6fb; border-radius: 10px;
+  padding: 18px 24px; text-align: center; max-width: min(480px, 86%); box-shadow: 0 4px 16px rgba(0, 0, 0, .45);
+}
+.tarjeta h2 { margin: 0 0 10px; font-size: 28px; line-height: 1.2; color: #fff; text-transform: none; letter-spacing: 0; }
+.tarjeta p { margin: 4px 0; font-size: 17px; line-height: 1.4; }
+.tarjeta .dato { font-size: 21px; }
+.tarjeta .rojo { color: #ff8a7a; }
+.tarjeta .chico { margin-top: 14px; font-size: 13px; opacity: .75; }
+#pista {
+  position: absolute; top: 10px; left: 10px; z-index: 870; transition: opacity .3s;
+  background: #fff; padding: 4px 10px; border-radius: 6px; font-size: 12px; color: #333;
+}
+
+/* Aviso de carga */
+#cargando {
+  position: absolute; z-index: 900; left: 50%; top: 45%; transform: translate(-50%, -50%);
+  background: #fff; padding: 10px 16px; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,.3);
+  font-size: 14px;
+}
+#cargando.oculto { display: none; }
+
+@media (max-width: 760px) {
+  #relato { bottom: 10px; padding: 7px 10px; }
+  #relato-texto { font-size: 12px; }
+  .vivo-col b { font-size: 15px; }
+}

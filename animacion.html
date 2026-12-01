@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Animación de la escorrentía — Navaluenga</title>
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="animacion.css">
+</head>
+<body>
+
+  <!-- ========== PANEL LATERAL ========== -->
+  <aside id="panel">
+    <p class="volver"><a href="index.html">← Volver al mapa de susceptibilidad</a></p>
+    <h1>🌧️ Cómo baja el agua</h1>
+    <p class="subtitulo">La tormenta de proyecto de 100 años de la norma 5.2-IC (<b id="t-mm"></b> mm en
+      <b id="t-dur"></b>, <b id="t-int"></b> mm/h) cae sobre la cuenca del Alberche entre Burgohondo y Navaluenga,
+      <b>sin incendio</b> y <b>con incendio</b>.</p>
+
+    <!-- Reproductor -->
+    <div class="reloj">
+      <span id="lluvia" class="lluvia">🌧️ Lloviendo</span>
+      <b id="minuto">0 min</b>
+    </div>
+    <div class="controles">
+      <button id="play" title="Reproducir / pausar (barra espaciadora)">⏸</button>
+      <input type="range" id="tiempo" min="0" value="0" step="1" aria-label="Minuto de la simulación">
+      <button id="reiniciar" class="chico" title="Volver al principio">↺</button>
+    </div>
+    <div class="velocidad">
+      Velocidad:
+      <label><input type="radio" name="vel" value="5"> lenta</label>
+      <label><input type="radio" name="vel" value="10" checked> normal</label>
+      <label><input type="radio" name="vel" value="22"> rápida</label>
+    </div>
+
+    <h2>Cómo leer el mapa</h2>
+    <div class="clave">
+      <span class="punto-muestra"></span>
+      <p>Cada punto es <b><span id="m3-part"></span> m³ de agua</b> que el suelo no pudo absorber (una piscina de
+        10 × 5 m y 2 m de hondo). Los puntos bajan por la ladera, se juntan en los arroyos y
+        <b>se ven de un azul más oscuro donde se acumula más agua</b>.</p>
+    </div>
+    <div class="leyenda-agua">
+      <span>poca agua</span><div class="barra-color"></div><span>mucha agua</span>
+    </div>
+    <div class="modos">
+      <label><input type="radio" name="modo" value="comparar" checked> Comparar ↔</label>
+      <label><input type="radio" name="modo" value="pre"> Sin incendio</label>
+      <label><input type="radio" name="modo" value="post"> Con incendio</label>
+    </div>
+    <label class="capa"><input type="checkbox" id="ver-vegetacion">
+      <span class="muestra" style="background:linear-gradient(90deg,#c8323c,#3d4f4a)"></span>
+      Fondo: vegetación vista por satélite</label>
+    <p class="nota" id="nota-vegetacion" style="display:none;margin:0 0 4px 22px">Falso color infrarrojo:
+      rojo = vegetación viva; gris oscuro verdoso = quemado; gris claro = pasto seco o suelo.</p>
+
+    <h2>Caudal que llega a Navaluenga</h2>
+    <svg id="hidrograma" viewBox="0 0 300 172" role="img" aria-label="Caudal en Navaluenga sin y con incendio"></svg>
+    <div class="cifras" id="cifras-anim"></div>
+
+    <details>
+      <summary>Cómo se calculó</summary>
+      <ol class="metodo">
+        <li>La parte de la lluvia que escurre en cada celda de 10 m sale del umbral de escorrentía P₀ de la norma 5.2-IC
+          (cobertura, suelo y pendiente). En lo quemado, P₀ baja según la severidad.</li>
+        <li>El agua sigue la dirección de máxima pendiente del MDT05. Su velocidad en la ladera depende de la cobertura
+          (método «upland» del NRCS): con hojarasca va despacio; en suelo quemado, más rápido. En los arroyos, de 1 a 3 m/s.</li>
+      </ol>
+      <p class="nota">⚠️ Simulación simplificada con fines educativos: no calcula alturas de agua ni desbordamientos, y
+        solo incluye el agua que cae en esta cuenca (no el caudal que trae el Alberche desde aguas arriba). Lluvia y
+        coeficientes provisionales. Ante lluvias intensas, sigue a AEMET y Protección Civil (112).</p>
+    </details>
+
+    <p class="creditos">Datos: MDT05 © IGN (CC-BY 4.0 scne.es) · Copernicus Sentinel-2 · ESA WorldCover 2021 ·
+      SoilGrids (ISRIC) · PNOA © IGN · © OpenStreetMap.</p>
+  </aside>
+
+  <!-- ========== MAPA ========== -->
+  <main id="mapa">
+    <div id="divisor"><span>◀ sin incendio · con incendio ▶</span></div>
+
+    <!-- Relato guiado + contadores en vivo -->
+    <div id="relato">
+      <p id="relato-texto"></p>
+      <div class="vivo">
+        <div class="vivo-col pre">
+          <div class="vivo-fila"><span class="vivo-titulo">Sin incendio</span>
+            <span><b id="q-pre">0</b> <span class="unidad">m³/s</span></span></div>
+          <div class="barra"><div id="barra-pre"></div></div>
+          <span class="vivo-acum" id="v-pre">0 m³ llegados</span>
+        </div>
+        <div class="vivo-col post">
+          <div class="vivo-fila"><span class="vivo-titulo">Con incendio</span>
+            <span><b id="q-post">0</b> <span class="unidad">m³/s</span></span></div>
+          <div class="barra"><div id="barra-post"></div></div>
+          <span class="vivo-acum" id="v-post">0 m³ llegados</span>
+        </div>
+      </div>
+    </div>
+
+    <div id="cargando">Cargando la red de drenaje…</div>
+  </main>
+
+  <script src="datos/capas.js"></script>
+  <script src="datos/animacion.js"></script>
+  <script src="datos/vegetacion.js"></script>
+  <script src="animacion.js"></script>
+</body>
+</html>
